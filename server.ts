@@ -1,3 +1,4 @@
+import { schoolHealthRoster } from "./server/registrar/schoolHealthRoster.js";
 import {readLegacyCollection,writeLegacyCollection,durableLegacyMiddleware,userStorageClient} from './server/storage/legacyStore.js';
 import {provisioningCors} from './server/auth/provisioningCors.js';
 import {creationCredentials, userManagementScope, canManageSchool, STAFF_ROLES} from './server/auth/userProvisioning.js';
@@ -216,6 +217,8 @@ async function startServer() {
         }
       });
     });
+
+    app.get("/api/integrations/e-zdravstvo/roster", schoolHealthRoster(supabaseAdmin));
 
     // In-memory caches for backend session inactivity monitoring
     const tokenUserCacheForInactivity = new Map<string, { userId: string; expires: number }>();
